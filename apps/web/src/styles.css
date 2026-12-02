@@ -1812,9 +1812,41 @@ button.member-card:hover strong {
   flex-direction: column;
   gap: var(--space-1);
 }
-.field > span {
+.field > span,
+.field > label {
   font-size: var(--text-sm);
   font-weight: 500;
+}
+.password-input {
+  position: relative;
+  display: flex;
+}
+.password-input input {
+  flex: 1;
+  min-width: 0;
+  padding-right: 44px;
+}
+.password-toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.password-toggle:hover {
+  color: var(--ink);
+}
+.password-toggle:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
 }
 .field-wide {
   grid-column: 1 / -1;

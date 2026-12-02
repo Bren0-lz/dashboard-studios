@@ -61,6 +61,20 @@ describe("login e tela inicial", () => {
     await user.click(screen.getByRole("button", { name: "Entrar" }));
     expect(await screen.findByText("E-mail ou senha inválidos.")).toBeInTheDocument();
   });
+
+  it("mostra e oculta a senha digitada pelo botão do olho", async () => {
+    await startServer();
+    const user = userEvent.setup();
+    renderAt("/");
+    const password = await screen.findByLabelText("Senha");
+    await user.type(password, "senha123");
+    expect(password).toHaveAttribute("type", "password");
+    await user.click(screen.getByRole("button", { name: "Mostrar senha" }));
+    expect(password).toHaveAttribute("type", "text");
+    expect(password).toHaveValue("senha123");
+    await user.click(screen.getByRole("button", { name: "Ocultar senha" }));
+    expect(password).toHaveAttribute("type", "password");
+  });
 });
 
 describe("turmas", () => {
